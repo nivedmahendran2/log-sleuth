@@ -1,29 +1,37 @@
 # log-sleuth
 
-CLI that scans Linux/application logs and prints a short incident summary (what spiked, when, top patterns).
+A small Python CLI to skim through Linux/app logs and pull out the stuff that usually matters during an incident: error spikes and failed SSH attempts.
+
+I got tired of grepping the same patterns by hand, so this just groups them and prints a short summary.
 
 ## What it does
-- Finds error spikes, HTTP 5xx bursts, and failed SSH login patterns to speed root-cause analysis.
+- matches lines by regex (`error|fail|critical` by default) and shows top repeated patterns
+- summarizes failed SSH logins by user and source IP
+- reads plain or `.gz` logs
+- outputs text or JSON
 
-## Tech stack
-- Python (stdlib: argparse, re, collections, gzip)
-- Works on plain or .gz rotated logs
-
-## Key features
-- Time-window filter and top-N error patterns
-- Failed-SSH summary by IP/user (`/var/log/auth.log`)
-- Outputs text or JSON; includes sample logs for demo
-
-## Quick start
+## Usage
 ```bash
-python3 log_sleuth.py --auth /var/log/auth.log
-python3 log_sleuth.py --nginx access.log --window 15m --json
+# check auth log for failed SSH
+python3 log_sleuth.py --file /var/log/auth.log
+
+# scan syslog for errors
+python3 log_sleuth.py --file /var/log/syslog --pattern "error|fail|critical"
+
+# json output
+python3 log_sleuth.py --file samples/auth.log --json
 ```
 
-## README outline / next
-- [ ] add `log_sleuth.py` + sample logs
-- [ ] example incident summary output
-- [ ] notes on extending patterns
+## Demo / self-test
+No dependencies, just stdlib:
+```bash
+python3 log_sleuth.py --demo
+```
+The demo runs a small built-in check against sample lines and prints a summary.
 
-## Resume bullet
-Wrote a Python log-analysis CLI to surface error spikes and failed-SSH patterns from Linux logs, speeding root-cause analysis during incidents.
+## Sample
+See `samples/auth.log` for a tiny example.
+
+## Notes
+- grouping is intentionally simple (numbers normalized) so similar lines collapse
+- next: time-window filter, nginx 5xx summary

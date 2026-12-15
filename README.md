@@ -35,3 +35,18 @@ See `samples/auth.log` for a tiny example.
 ## Notes
 - grouping is intentionally simple (numbers normalized) so similar lines collapse
 - next: time-window filter, nginx 5xx summary
+
+## Sample output (from `--demo`)
+
+```
+== log-sleuth: demo ==
+lines: 6  matches: 5
+-- top patterns --
+    2  Failed password for invalid user admin from <N>.<N>.<N>.<N> port <N> ssh<N>
+    2  ERROR connection refused to db:<N>
+    1  Failed password for root from <N>.<N>.<N>.<N> port <N> ssh<N>
+-- failed ssh: 3 --
+users: admin(2), root(1)
+ips:   1.2.3.4(2), 5.6.7.8(1)
+self-test: PASS
+```
